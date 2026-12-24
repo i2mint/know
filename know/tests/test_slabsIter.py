@@ -2,6 +2,7 @@ from know.base import SlabsIter
 from dol import wrap_kvs, filt_iter, FilesOfZip
 import soundfile as sf
 import io
+import zipfile
 from graze import Graze
 from typing import Any, Protocol, runtime_checkable
 from collections.abc import Mapping, Callable
@@ -78,21 +79,34 @@ test_1 = dict(
 )
 
 
+def zipped_sounds_and_annotations(n_files=2, n_sessions=100):
+    """Made-up data, in the form of what the url of test_1 used to serve."""
+    zipped = io.BytesIO()
+    rows = []
+    with zipfile.ZipFile(zipped, 'w') as z:
+        for i in range(n_files):
+            filename = f'{i}.wav'
+            sound = io.BytesIO()
+            sf.write(sound, [0.0, 0.5, -0.5], 8000, format='WAV')
+            z.writestr(f'sounds/{filename}', sound.getvalue())
+            rows += [
+                dict(filename=filename, channel=i, phase=session % 3, session=session)
+                for session in range(n_sessions)
+            ]
+        z.writestr('plc_0.csv', pd.DataFrame(rows).to_csv(index=False))
+    return zipped.getvalue()
+
+
 @pytest.mark.parametrize(
     'test_params', [test_1,],
 )
-def test_slabsiter(test_params):
-    # get the data from a dropbox url
-    import zipfile
-
-    try:
-        annotations, wf_store = data_for_url(
-            test_params['url'],
-            get_wf_store_factory=get_wf_store_cls,
-            key_to_annots_csv='plc_0.csv',
-        )
-    except zipfile.BadZipFile:
-        pytest.skip('test data URL no longer serves the zip (the dropbox link now returns an HTML page)')
+def test_slabsiter(test_params, monkeypatch):
+    url = test_params['url']
+    contents_of_url = {url: zipped_sounds_and_annotations()}
+    monkeypatch.setitem(globals(), 'Graze', lambda: contents_of_url)
+    annotations, wf_store = data_for_url(
+        url, get_wf_store_factory=get_wf_store_cls, key_to_annots_csv='plc_0.csv',
+    )
 
     # Make all the iterators needed. They are aligned in the sense that each "next" yields aligned data
     wf_iter = (wf_store[store_key] for store_key in pd.unique(annotations['filename']))
