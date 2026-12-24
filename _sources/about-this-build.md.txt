@@ -5,7 +5,7 @@ orphan: true
 
 # About this build
 
-This documentation was built on **2026-11-22 22:54 UTC** from commit <a href="https://github.com/i2mint/know/commit/179055569fb18f701807dd3968ffe3ccb3a0d406"><code>1790555</code></a> on branch <code>master</code>, for **know 0.1.19** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-24 09:40 UTC** from commit <a href="https://github.com/i2mint/know/commit/1c53aed2230f3b63de5d65d9f5cf5b3ebbe22d68"><code>1c53aed</code></a> on branch <code>master</code>, for **know 0.1.20** (from <code>pyproject.toml</code>).
 
 :::{note}
 Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
@@ -15,9 +15,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 | | |
 |---|---|
-| Commit | <a href="https://github.com/i2mint/know/commit/179055569fb18f701807dd3968ffe3ccb3a0d406"><code>179055569fb18f701807dd3968ffe3ccb3a0d406</code></a> |
+| Commit | <a href="https://github.com/i2mint/know/commit/1c53aed2230f3b63de5d65d9f5cf5b3ebbe22d68"><code>1c53aed2230f3b63de5d65d9f5cf5b3ebbe22d68</code></a> |
 | Branch | <code>master</code> |
-| Tags at this commit | none |
+| Tags at this commit | <code>0.1.20</code> |
 | Working tree | clean |
 | Remote | <code>https://github.com/i2mint/know</code> |
 
@@ -26,15 +26,15 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 | | |
 |---|---|
 | Repository | <code>i2mint/know</code> |
-| Run | <a href="https://github.com/i2mint/know/actions/runs/45080117386">45080117386</a> |
+| Run | <a href="https://github.com/i2mint/know/actions/runs/51557289752">51557289752</a> |
 | Ref | <code>refs/heads/master</code> |
-| Event commit | <code>179055569fb18f701807dd3968ffe3ccb3a0d406</code> (in the history of the built commit) |
+| Event commit | <code>78d4457aa35d76ebf16b72c1ac03335e2514224c</code> (in the history of the built commit) |
 
 ## Tools
 
 | | |
 |---|---|
-| epythet | 0.2.23 |
+| epythet | 0.2.32 |
 | Sphinx | 9.1.1 |
 | docutils | 0.22.4 |
 | Python | 3.12.16 |
@@ -53,14 +53,14 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/know/0.1.19/">0.1.19</a>, the same as the documented version.
+Latest release: <a href="https://pypi.org/project/know/0.1.20/">0.1.20</a>, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/know && cd know
-git checkout 179055569fb18f701807dd3968ffe3ccb3a0d406
-pip install "epythet==0.2.23"
+git checkout 1c53aed2230f3b63de5d65d9f5cf5b3ebbe22d68
+pip install "epythet==0.2.32"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

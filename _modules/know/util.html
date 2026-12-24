@@ -27,8 +27,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
@@ -36,12 +36,12 @@
     <link rel="stylesheet" type="text/css" href="../../_static/epythet.css?v=7fa43997" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=3d116926"></script>
+    <script src="../../_static/documentation_options.js?v=17aaaefc"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -411,7 +411,7 @@ window.runMermaid = runMermaid;</script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="0.1.19" />
+  <meta name="docsearch:version" content="0.1.20" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -699,6 +699,7 @@ window.runMermaid = runMermaid;</script>
                   
   <h1>Source code for know.util</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""Util objects"""</span>
+
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">NewType</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Iterator</span>
 
@@ -713,12 +714,12 @@ window.runMermaid = runMermaid;</script>
 <span class="n">StreamId</span> <span class="o">=</span> <span class="nb">str</span>
 
 <span class="n">SlabService</span> <span class="o">=</span> <span class="n">MyType</span><span class="p">(</span>
-    <span class="s1">'Consumer'</span><span class="p">,</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Slab</span><span class="p">],</span> <span class="n">Any</span><span class="p">],</span> <span class="n">doc</span><span class="o">=</span><span class="s1">'A function that will call slabs iteratively'</span>
+    <span class="s2">"Consumer"</span><span class="p">,</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Slab</span><span class="p">],</span> <span class="n">Any</span><span class="p">],</span> <span class="n">doc</span><span class="o">=</span><span class="s2">"A function that will call slabs iteratively"</span>
 <span class="p">)</span>
 <span class="n">Name</span> <span class="o">=</span> <span class="nb">str</span>
 <span class="c1"># BoolFunc = Callable[[...], bool]</span>
 
-<span class="n">SliceableFactory</span> <span class="o">=</span> <span class="n">NewType</span><span class="p">(</span><span class="s1">'SliceableFactory'</span><span class="p">,</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Sliceable</span><span class="p">])</span>
+<span class="n">SliceableFactory</span> <span class="o">=</span> <span class="n">NewType</span><span class="p">(</span><span class="s2">"SliceableFactory"</span><span class="p">,</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Sliceable</span><span class="p">])</span>
 
 
 <span class="c1"># def mk_audio_stream():</span>
@@ -736,6 +737,7 @@ window.runMermaid = runMermaid;</script>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContextManager</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Iterable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">i2</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sig</span>
+
 
 <span class="c1"># Note: Could re-use ContextFanout, but didn't because I'm not sure the extra</span>
 <span class="c1">#  functionality is worth the extra complexity/dependence.</span>
@@ -796,8 +798,8 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    entering baz context</span>
 <span class="sd">    contextual_func(2)=3</span>
 <span class="sd">    contextual_func(1414)=1415</span>
-<span class="sd">    exiting bar context</span>
 <span class="sd">    exiting baz context</span>
+<span class="sd">    exiting bar context</span>
 
 <span class="sd">    See https://github.com/otosense/know/issues/4 for more info.</span>
 
@@ -837,7 +839,7 @@ window.runMermaid = runMermaid;</script>
 <div class="viewcode-block" id="pairwise">
 <a class="viewcode-back" href="../../_autosummary/know.util.html#know.util.pairwise">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">pairwise</span><span class="p">(</span><span class="n">iterable</span><span class="p">):</span>
-    <span class="s1">'s -&gt; (s0,s1), (s1,s2), (s2, s3), ...'</span>
+    <span class="s2">"s -&gt; (s0,s1), (s1,s2), (s2, s3), ..."</span>
     <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">tee</span><span class="p">(</span><span class="n">iterable</span><span class="p">)</span>
     <span class="nb">next</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
     <span class="k">return</span> <span class="nb">zip</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span></div>
@@ -988,8 +990,8 @@ window.runMermaid = runMermaid;</script>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1001,7 +1003,7 @@ window.runMermaid = runMermaid;</script>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

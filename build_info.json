@@ -1,36 +1,38 @@
 {
   "schema_version": 1,
-  "built_at": "2026-11-22T22:54:57Z",
+  "built_at": "2026-12-24T09:40:40Z",
   "package": {
     "name": "know",
-    "version": "0.1.19",
+    "version": "0.1.20",
     "display_name": "know",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "179055569fb18f701807dd3968ffe3ccb3a0d406",
-    "short_commit": "1790555",
+    "commit": "1c53aed2230f3b63de5d65d9f5cf5b3ebbe22d68",
+    "short_commit": "1c53aed",
     "branch": "master",
-    "tags": [],
+    "tags": [
+      "0.1.20"
+    ],
     "dirty": false,
     "remote_url": "https://github.com/i2mint/know",
-    "commit_url": "https://github.com/i2mint/know/commit/179055569fb18f701807dd3968ffe3ccb3a0d406",
+    "commit_url": "https://github.com/i2mint/know/commit/1c53aed2230f3b63de5d65d9f5cf5b3ebbe22d68",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "i2mint/know",
-    "sha": "179055569fb18f701807dd3968ffe3ccb3a0d406",
+    "sha": "78d4457aa35d76ebf16b72c1ac03335e2514224c",
     "sha_in_history": true,
     "ref": "refs/heads/master",
     "ref_name": "master",
-    "run_id": "45080117386",
-    "run_url": "https://github.com/i2mint/know/actions/runs/45080117386",
+    "run_id": "51557289752",
+    "run_url": "https://github.com/i2mint/know/actions/runs/51557289752",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.23",
+    "epythet": "0.2.32",
     "sphinx": "9.1.1",
     "docutils": "0.22.4",
     "python": "3.12.16"
@@ -60,11 +62,11 @@
   },
   "pypi": {
     "checked": true,
-    "latest": "0.1.19",
+    "latest": "0.1.20",
     "relation": "same",
     "error": null
   },
-  "reproduce": "git clone https://github.com/i2mint/know && cd know\ngit checkout 179055569fb18f701807dd3968ffe3ccb3a0d406\npip install \"epythet==0.2.23\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/i2mint/know && cd know\ngit checkout 1c53aed2230f3b63de5d65d9f5cf5b3ebbe22d68\npip install \"epythet==0.2.32\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
     "aligned": true,
