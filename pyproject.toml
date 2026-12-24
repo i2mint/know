@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "know"
-version = "0.1.19"
+version = "0.1.20"
 description = "Funnel live streams of data into storage and other processes"
 readme = "README.md"
 requires-python = ">=3.10"

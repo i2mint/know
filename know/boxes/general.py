@@ -19,8 +19,8 @@ def identity(x):
 
 
 def mk_pipe(
-    name: str = '',
-    doc: str = '',
+    name: str = "",
+    doc: str = "",
     f1: Callable = identity,
     f2: Callable = identity,
     f3: Callable = identity,

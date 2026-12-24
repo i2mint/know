@@ -1,4 +1,5 @@
 """Util objects"""
+
 from typing import Any, NewType
 from collections.abc import Callable, Iterable, Mapping, Iterator
 
@@ -13,12 +14,12 @@ Stream = Iterable
 StreamId = str
 
 SlabService = MyType(
-    'Consumer', Callable[[Slab], Any], doc='A function that will call slabs iteratively'
+    "Consumer", Callable[[Slab], Any], doc="A function that will call slabs iteratively"
 )
 Name = str
 # BoolFunc = Callable[[...], bool]
 
-SliceableFactory = NewType('SliceableFactory', Callable[..., Sliceable])
+SliceableFactory = NewType("SliceableFactory", Callable[..., Sliceable])
 
 
 # def mk_audio_stream():
@@ -36,6 +37,7 @@ SliceableFactory = NewType('SliceableFactory', Callable[..., Sliceable])
 from typing import ContextManager
 from collections.abc import Callable, Iterable
 from i2 import Sig
+
 
 # Note: Could re-use ContextFanout, but didn't because I'm not sure the extra
 #  functionality is worth the extra complexity/dependence.
@@ -132,7 +134,7 @@ apply = Pipe(map, tuple)
 
 
 def pairwise(iterable):
-    's -> (s0,s1), (s1,s2), (s2, s3), ...'
+    "s -> (s0,s1), (s1,s2), (s2, s3), ..."
     a, b = tee(iterable)
     next(b, None)
     return zip(a, b)

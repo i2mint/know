@@ -1,6 +1,5 @@
 """Ingredients for audio ml"""
 
-
 from slang import fixed_step_chunker, mk_chk_fft
 from slang.spectrop import logarithmic_bands_matrix
 

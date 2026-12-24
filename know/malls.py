@@ -10,7 +10,8 @@ from dol.filesys import ensure_dir, mk_dirs_if_missing
 import dill
 
 _DFLT_ROOT_DIR = ensure_dir(gettempdir())
-DFLT_STORE_ROOT_FOLDER = os.path.join(_DFLT_ROOT_DIR, 'tmp_data_prep_stores')
+DFLT_STORE_ROOT_FOLDER = os.path.join(_DFLT_ROOT_DIR, "tmp_data_prep_stores")
+
 
 # @mk_dirs_if_missing
 @wrap_kvs(data_of_obj=dill.dumps, obj_of_data=dill.loads)
@@ -47,7 +48,7 @@ def mk_mall(
     stores = dict(  # merge in keys that are not in stores (defaulting to None value)
         dict.fromkeys(dflt_store_contents),
         **dict.fromkeys(factories_for_store),
-        **stores
+        **stores,
     )
     if isinstance(name_to_store, str):
         # if name_to_store is a str, assume it's the rootdir we want

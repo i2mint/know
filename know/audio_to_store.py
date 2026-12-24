@@ -50,9 +50,9 @@ def print_signature(func):
         print(f"{p.name}{'=' + str(p.default) if p.default is not Sig.empty else ''},")
 
 
-SessionId = NewType('SessionId', int)
-BlockId = NewType('BlockId', int)
-SessionBlockTuple = NewType('SessionBlockTuple', tuple[SessionId, BlockId])
+SessionId = NewType("SessionId", int)
+BlockId = NewType("BlockId", int)
+SessionBlockTuple = NewType("SessionBlockTuple", tuple[SessionId, BlockId])
 
 
 class LiveDataSingleSourceType(Protocol):
@@ -95,7 +95,7 @@ def demo_audio_to_file(rootdir=None, chk_size=100_000, end_idx=300_000):
 
     with LiveWf() as live_wf:
         for bt, tt in chunk_indices(chk_size=chk_size, end_idx=end_idx):
-            print(f'{bt=}, {tt=}')
+            print(f"{bt=}, {tt=}")
             wfs[session_id, bt] = live_wf[bt:tt]
 
 
@@ -106,18 +106,18 @@ def get_root_dir(rootdir=None, verbose=True):
     else:
         import os
 
-        rootdir = os.path.join(os.path.expanduser('~'), 'tmp', 'qchack')
+        rootdir = os.path.join(os.path.expanduser("~"), "tmp", "qchack")
         if not rootdir.startswith(os.path.sep):
             rootdir += os.path.sep
 
         os.makedirs(rootdir, exist_ok=True)
         if verbose:
-            print(f'{rootdir=}')
+            print(f"{rootdir=}")
         return rootdir
 
 
 # chk_format='h' is equivalent to a PCM16 codec
-pcm16_encode, pcm16_decode = mk_codec(chk_format='h')
+pcm16_encode, pcm16_decode = mk_codec(chk_format="h")
 
 
 def wf_to_pcm16_bytes(wf):
@@ -139,16 +139,16 @@ DFLT_SAMPLE_WIDTH = 2
 
 def wav_header(n_bytes, sr=DFLT_SR, n_channels=1, sample_width_bytes=DFLT_SAMPLE_WIDTH):
     WAVE_FORMAT_PCM = 0x0001
-    bytes_to_add = b'RIFF'
+    bytes_to_add = b"RIFF"
 
     _nframes = n_bytes // (n_channels * sample_width_bytes)
     _datalength = _nframes * n_channels * sample_width_bytes
 
     bytes_to_add += struct.pack(
-        '<L4s4sLHHLLHH4s',
+        "<L4s4sLHHLLHH4s",
         36 + _datalength,
-        b'WAVE',
-        b'fmt ',
+        b"WAVE",
+        b"fmt ",
         16,
         WAVE_FORMAT_PCM,
         n_channels,
@@ -156,10 +156,10 @@ def wav_header(n_bytes, sr=DFLT_SR, n_channels=1, sample_width_bytes=DFLT_SAMPLE
         n_channels * sr * sample_width_bytes,
         n_channels * sample_width_bytes,
         sample_width_bytes * 8,
-        b'data',
+        b"data",
     )
 
-    bytes_to_add += struct.pack('<L', _datalength)
+    bytes_to_add += struct.pack("<L", _datalength)
 
     return bytes_to_add
 
@@ -201,7 +201,7 @@ def mk_key_trans(template, pattern=None, value_trans=None, key_type: Any = tuple
         return wrap_kvs(
             key_of_id=converter.str_to_tuple, id_of_key=converter.tuple_to_str
         )
-    elif key_type == 'single':
+    elif key_type == "single":
         return wrap_kvs(
             key_of_id=Pipe(converter.str_to_tuple, itemgetter(0)),
             id_of_key=Pipe(_wrap_in_tuple, converter.tuple_to_str),
@@ -215,14 +215,14 @@ def mk_session_store(rootdir=None):
     from dol.filesys import DirCollection, mk_relative_path_store
 
     key_trans = mk_key_trans(
-        template='{session}/',
-        pattern=r'\d+',  # for extra format protection
+        template="{session}/",
+        pattern=r"\d+",  # for extra format protection
         value_trans=int,
-        key_type='single',
+        key_type="single",
     )
 
     @key_trans
-    @mk_relative_path_store(prefix_attr='rootdir')
+    @mk_relative_path_store(prefix_attr="rootdir")
     class SessionStore(DirCollection):
         def __getitem__(self, k):
             return mk_block_store(k)
@@ -242,10 +242,10 @@ def mk_block_store(rootdir=None):
     wrapper = Pipe(
         mk_dirs_if_missing,
         mk_key_trans(
-            template='d/{block}.pcm',
-            pattern=r'\d+',  # for extra format protection
+            template="d/{block}.pcm",
+            pattern=r"\d+",  # for extra format protection
             value_trans=int,
-            key_type='single',
+            key_type="single",
         ),
         wrap_kvs(data_of_obj=wf_to_pcm16_bytes, obj_of_data=pcm16__bytes_to_wf),
     )
@@ -260,7 +260,7 @@ def mk_block_store(rootdir=None):
 
 
 def mk_session_block_wf_store(
-    rootdir=None, template='{session}/d/{block}.pcm', pattern=r'\d+', value_trans=int
+    rootdir=None, template="{session}/d/{block}.pcm", pattern=r"\d+", value_trans=int
 ) -> SessionBlockWaveformStoreType:
 
     rootdir = get_root_dir(rootdir)
@@ -270,7 +270,7 @@ def mk_session_block_wf_store(
         value_trans=value_trans,
     )
 
-    if template.endswith('.wav'):
+    if template.endswith(".wav"):
         wf_to_bytes = wf_to_wav_bytes
         bytes_to_wf = wav_bytes_to_wf
     else:
@@ -293,7 +293,7 @@ def mk_session_block_wf_store(
 
 
 def mk_mongo_single_data(
-    mgc='mongodol/test', key_fields=('session', 'block'), data_field: str = 'data'
+    mgc="mongodol/test", key_fields=("session", "block"), data_field: str = "data"
 ):
     """s[session, block] waveform store with a mongoDB backend"""
     from operator import itemgetter
@@ -313,7 +313,7 @@ def mk_mongo_single_data(
         data_of_obj=partial(itemsetter, key=data_field),
         obj_of_data=itemgetter(data_field),
     )
-    db_name, col_name = mgc.split('/')
+    db_name, col_name = mgc.split("/")
 
     return wrapper(
         MongoTupleKeyStore(
@@ -329,8 +329,8 @@ def mk_session_block_bytes_store(rootdir=None) -> SessionBlockBytesStoreType:
     wrapper = Pipe(
         mk_dirs_if_missing,
         mk_key_trans(
-            template='{session}/d/{block}.pcm',
-            pattern=r'\d+',  # for extra format protection
+            template="{session}/d/{block}.pcm",
+            pattern=r"\d+",  # for extra format protection
             value_trans=int,
         ),
     )
@@ -352,13 +352,13 @@ def persistence_demo(rootdir=None):
     if (298094, 998) in s:
         del s[298094, 998]
     # write to these keys
-    s[298094, 343] = b'298094_343'
-    s[298094, 998] = b'298094_998'
+    s[298094, 343] = b"298094_343"
+    s[298094, 998] = b"298094_998"
     # see that these keys now exist
     assert (298094, 343) in s and (298094, 998) in s  # verify that these keys exist
     # ... and have the desired data
-    assert s[298094, 343] == b'298094_343'
-    assert s[298094, 998] == b'298094_998'
+    assert s[298094, 343] == b"298094_343"
+    assert s[298094, 998] == b"298094_998"
 
 
 def demo_live_data_acquisition(
@@ -378,7 +378,7 @@ def demo_live_data_acquisition(
         # range(start, stop, step)
         for i, (bt, tt) in enumerate(chunk_indices(chk_size=chk_size, end_idx=end_idx)):
             if logger:
-                logger(f'{i=}: {bt=}, {tt=}')
+                logger(f"{i=}: {bt=}, {tt=}")
             block: BlockId = bt
             store[session_id, block] = live_source[bt:tt]  # <-- The important part
             # store.add(live_source[bt:tt])
@@ -409,7 +409,7 @@ def audio_only_live_process(
         # range(start, stop, step)
         for i, (bt, tt) in enumerate(chunk_indices(chk_size=chk_size, end_idx=end_idx)):
             if logger:
-                logger(f'{i=}: {bt=}, {tt=}')
+                logger(f"{i=}: {bt=}, {tt=}")
             block: BlockId = bt
             store[session_id, block] = live_source[bt:tt]  # <-- The important part
             # store.add(live_source[bt:tt])
