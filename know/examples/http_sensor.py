@@ -15,13 +15,14 @@ def handle_stream():
     reader = FlaskRequestReader()
     reader.open()
     try:
-        while True:
-            chk = reader.read()
+        for chk in reader:
             print(f'chk: {str(chk)}')
-    except:
+    except RuntimeError:  # how flaskstream2py before 0.1.9 says that the body has ended
+        pass
+    finally:
         print('Request ended. Closing reader.')
         reader.close()
-        return 'success'
+    return 'success'
 
 
 def sensor_thread(filename=None):
