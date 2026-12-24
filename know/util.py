@@ -94,8 +94,8 @@ class ContextualFunc:
     entering baz context
     contextual_func(2)=3
     contextual_func(1414)=1415
-    exiting bar context
     exiting baz context
+    exiting bar context
 
     See https://github.com/otosense/know/issues/4 for more info.
 
